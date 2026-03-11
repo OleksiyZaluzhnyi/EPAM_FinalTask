@@ -3,7 +3,6 @@ class FooterComponent {
     return $('footer.footer')
   }
 
-  // Mix CSS + XPath to demonstrate both approaches
   get twitterLink() {
     return $(`//footer[contains(@class,'footer')]//li[contains(@class,'social_twitter')]/a`)
   }

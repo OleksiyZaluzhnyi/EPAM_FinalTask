@@ -14,7 +14,6 @@ class InventoryPage extends BasePage {
   }
 
   productCardByName(name) {
-    // XPath: find a card that contains the title text
     return $(
       `//div[contains(@class,'inventory_item') and .//div[contains(@class,'inventory_item_name') and normalize-space()="${name}"]]`
     )
@@ -24,7 +23,6 @@ class InventoryPage extends BasePage {
     const card = this.productCardByName(name)
     await card.waitForDisplayed()
 
-    // CSS within card for maintainability/performance
     const priceEl = await card.$('.inventory_item_price')
     const descEl = await card.$('.inventory_item_desc')
 
